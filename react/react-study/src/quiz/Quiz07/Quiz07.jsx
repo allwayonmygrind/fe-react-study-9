@@ -1,120 +1,57 @@
-import './Quiz07.css'
-import { useState } from 'react';
+import { useState } from "react";
+import "./Quiz07.css";
 
 export default function Quiz07() {
-    let [frontBoxes, setFrontBoxes] = useState([]);
-
-    let [backBoxes, setBackBoxes] = useState([]);
-
-
+    let [boxes, setBoxes] = useState(["redd", "bluee", "greenn", "black"]);
     let posit = ["앞", "뒤"];
-
     let colorss = [
-        { name: "빨간", calssName: "redd" },
-        { name: "파란", calssName: "bluee" },
-        { name: "초록", calssName: "greenn" }
+        { name: "빨간", className: "redd" },
+        { name: "파란", className: "bluee" },
+        { name: "초록", className: "greenn" }
     ];
 
-
-
     return (
-
         <div className="mainBox">
-
             <div className="buttTon">
-
-                {posit.map((posit) => {
-                    return colorss.map((color) => {
-                        return (
-                            <button
-                                key={posit + color.name}
-                                onClick={() => {
-                                    if (posit == "앞") {
-                                        setFrontBoxes([...frontBoxes, color.calssName]);
-                                    } else {
-                                        setBackBoxes([...backBoxes, color.calssName]);
-
-                                    }
-                                }}
-                            >
-                                {posit}{color.name}박스추가
-                            </button>
-                        );
-                    });
-                })}
-
+                {posit.map((position) => colorss.map((color) => (
+                    <button key={position + color.name} onClick={() => {
+                        if (position === "앞") {
+                            setBoxes([color.className, ...boxes]);
+                        } else {
+                            setBoxes([...boxes, color.className]);
+                        }
+                    }}>
+                        {position}{color.name}박스추가
+                    </button>
+                )))}
                 <button onClick={() => {
-                    let temp = [...frontBoxes]
-                    temp.pop();
-                    setFrontBoxes(temp);
-                }}>
-                    앞 박스 삭제
-                </button>
-
-                <button onClick={() => {
-                    let temp = [...backBoxes]
+                    let temp = [...boxes];
                     temp.shift();
-                    setBackBoxes(temp);
-                }}>
-                    뒷 박스 삭제
-                </button>
-
+                    setBoxes(temp);
+                }}>앞 박스 삭제</button>
+                <button onClick={() => {
+                    let temp = [...boxes];
+                    temp.pop();
+                    setBoxes(temp);
+                }}>뒷 박스 삭제</button>
             </div>
-
             <div>
-
-                <Boxes className="redd" />
-
-                <Boxes className="bluee" />
-
-                <Boxes className="greenn" />
-
-                {frontBoxes.map((color, index) => {
-                    return (
-                        <Boxes
-                            key={index}
-                            className={color}
-                            Delete={() => {
-                                let temp = [...frontBoxes];
-                                temp.splice(index, 1);
-                                setFrontBoxes(temp);
-                            }}
-
-
-                        />
-                    );
-                })}
-
-                <Boxes className="black" />
-
-                {backBoxes.map((color, index) => {
-                    return (
-                        <Boxes
-                            key={index}
-                            className={color}
-                            Delete={() => {
-                                let temp = [...backBoxes];
-                                temp.splice(index, 1);
-                                setBackBoxes(temp);
-                            }}
-
-
-                        />
-                    );
-                })}
-
+                {boxes.map((color, index) => (
+                    <Boxes key={index} className={color} Delete={() => {
+                        let temp = [...boxes];
+                        temp.splice(index, 1);
+                        setBoxes(temp);
+                    }} />
+                ))}
             </div>
-
         </div>
-    )
+    );
 }
 
 function Boxes({ className, Delete }) {
     return (
         <div className={`box ${className}`}>
-            <button onClick={Delete}>
-                X
-            </button>
+            <button onClick={Delete}>X</button>
         </div>
     );
 }

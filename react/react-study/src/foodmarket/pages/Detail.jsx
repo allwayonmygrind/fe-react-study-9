@@ -69,17 +69,18 @@ export default function Detail({ foods }) {
 
     }, [])
 
-    let [modalShow, setModalShow] = useState(false); // 모달창 표시 여부 true | false 구분
+    let [modalShow, setModalShow] = useState(true); // 모달창 표시 여부 true | false 구분
 
     //2초후에 Moadl 창 자동으로 닫기
     useEffect(() => {
         //modalShow state변수값 true -> false
 
+        if (!modalShow) return;
         const tm = setTimeout(() => {
             setModalShow(false);
         }, 2000);
-        clearTimeout(tm);
-    }, [])
+        return () => clearTimeout(tm);
+    }, [modalShow])
 
     useEffect(() => {
         //setTimeout 일정 시간 후에 작동
